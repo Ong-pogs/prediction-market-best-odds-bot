@@ -22,7 +22,7 @@ This example uses Node.js's built-in `fetch` to call the REST API directly. No S
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 22 or newer and a Predictefy API key from [portal.predictefy.com/keys](https://portal.predictefy.com/keys). The Free plan is enough for the defaults.
+You need [Node.js](https://nodejs.org) 22 or newer and a Predictefy API key from [portal.predictefy.com/keys](https://portal.predictefy.com/keys). The $0 plan is enough for the defaults.
 
 ```bash
 git clone https://github.com/Ong-pogs/prediction-market-best-odds-bot
@@ -71,7 +71,7 @@ The bot adds two things of its own:
 
 No. A gap on this board compares the top of each venue's book. It says nothing about depth beyond the size shown, and the venues' settlement rules can differ.
 
-Only Predictefy's arbitrage feed, `GET /api/router/fetchArbitrage`, checks live asks, depth, fees and settlement rules together. The **Run the check** button on the Alerts tab calls it with `executableOnly=true` (15 credits) and marks any game on your board that has a row passing every gate. That feed is on the Pro plan and higher. On Free and Builder, Predictefy answers `403 PLAN_REQUIRED` and the dashboard shows where to upgrade; everything else keeps working.
+Only Predictefy's arbitrage feed checks live asks, depth, fees and settlement rules together. The **Run the check** button on the Alerts tab asks the feed (15 credits) and marks any game on your board that has a row passing every gate. That feed is on the Pro plan and higher. On the $0 and Advanced plans, Predictefy answers `403 PLAN_REQUIRED` and the dashboard shows where to upgrade; everything else keeps working.
 
 ## What it costs to run
 
@@ -80,9 +80,9 @@ Only Predictefy's arbitrage feed, `GET /api/router/fetchArbitrage`, checks live 
 | `GET /v1/sports/screen` | 5 per league | every refresh |
 | `GET /v1/sports/competitions` | 1 | once a day |
 | `GET /v1/sports/fixtures/{id}` | 5 | when you load a game's spread and total |
-| `GET /api/router/fetchArbitrage` | 15 | when you run the arbitrage check |
+| The arbitrage feed | 15 | when you run the arbitrage check |
 
-With the defaults, two leagues every 30 minutes is 10 credits a refresh, 481 credits a day and about 14,911 over a 31-day month. The Free plan has 25,000 credits a month. The Settings tab redoes this sum as you change the leagues or the interval and tells you which plan the new pace needs. With two leagues, the fastest refresh that still fits Free is every 18 minutes.
+With the defaults, two leagues every 30 minutes is 10 credits a refresh, 481 credits a day and about 14,911 over a 31-day month. The $0 plan has 25,000 credits a month. The Settings tab redoes this sum as you change the leagues or the interval and tells you which plan the new pace needs. With two leagues, the fastest refresh that still fits the $0 plan is every 18 minutes.
 
 A league with more than 200 upcoming games takes a second page, which is another 5 credits.
 
