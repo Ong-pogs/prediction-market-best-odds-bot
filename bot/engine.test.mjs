@@ -85,7 +85,7 @@ test('the default settings fit the Free plan for a whole month', () => {
 
 test('a faster refresh is costed honestly and names the plan it needs', () => {
   const fast = costPlan({...DEFAULTS, refreshMinutes: 5});
-  assert.equal(fast.perMonth, 89311); assert.equal(fast.fitsFree, false); assert.equal(fast.plan, 'Builder');
+  assert.equal(fast.perMonth, 89311); assert.equal(fast.fitsFree, false); assert.equal(fast.plan, 'Advanced');
   assert.equal(shortestInterval(2), 18); assert.equal(shortestInterval(1), 9);
   assert.equal(costPlan({leagues: Array(8).fill(0), refreshMinutes: 1}).plan, 'Pro');
 });

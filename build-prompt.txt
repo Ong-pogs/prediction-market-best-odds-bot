@@ -23,7 +23,7 @@ WHAT THE BOT WORKS OUT ITSELF
 - Lead: the comparable price of the cheapest live cell that is not the best venue, minus the best price, in cents.
 - Wide book: hold.average above 5%. One venue is quoting far from the rest, so the average, fair and edge mean little.
 - Alert (the bot's own rule, labelled "indicative"): the game is scheduled or live, the side has a fair price, the hold is not wide, at least 3 venues are live on that side, the lead is at least 1 cent, and at least 25 contracts sit at the best price. All four numbers are settings.
-- Cost: credits per refresh = leagues x 5. Per day = that x floor(1440 / refresh minutes) + 1. Per month = per day x 31. Name the smallest plan that covers it: Free 25,000 credits, Builder 250,000 ($48.88 a month), Pro 2,000,000 ($149 a month). Also work out the shortest refresh interval that still fits Free.
+- Cost: credits per refresh = leagues x 5. Per day = that x floor(1440 / refresh minutes) + 1. Per month = per day x 31. Name the smallest plan that covers it: Free 25,000 credits, Advanced 250,000 ($48.88 a month), Pro 2,000,000 ($149 a month). Also work out the shortest refresh interval that still fits Free.
 
 BEHAVIOUR
 - Refresh every 30 minutes by default (1 to 1440). On start, print the leagues, the cost of one refresh and of a month, one line per API call with its credits, the next two games with both sides (best price, venue, avg, fair, edge), and an ALERT line for each of the first four alerts, for example: "ALERT  Las Vegas Raiders 37.3¢ on SX Bet · 1.5¢ under Novig · size 82 · indicative".
@@ -45,5 +45,5 @@ DASHBOARD (dark theme, large type, readable on a screen recording; Predictefy re
 
 ALSO
 - bot/peek.mjs prints one side of one game as returned by the API: each venue's cell (venue, gross, net, sizeAtPrice, stale, source), then best, avg, fair, edge and hold.
-- Unit tests with real saved rows, including: stale and listed cells cannot be the next venue; a tight game with a small lead does not alert; a clear lead with enough size does; a wide book never alerts even when the returned edge is above 400%; a game with one side missing has no fair price and no alert, and its empty cells stay null; the default settings fit the Free plan; a 5-minute refresh is costed as needing Builder; only a gate-passed row for a game on the board counts as arbitrage.
+- Unit tests with real saved rows, including: stale and listed cells cannot be the next venue; a tight game with a small lead does not alert; a clear lead with enough size does; a wide book never alerts even when the returned edge is above 400%; a game with one side missing has no fair price and no alert, and its empty cells stay null; the default settings fit the Free plan; a 5-minute refresh is costed as needing Advanced; only a gate-passed row for a game on the board counts as arbitrage.
 - README with quick start, the plain-words table for best, avg, fair, edge and hold, the alert rule, what it costs to run, the settings, and a plain list of what the tool cannot tell you.
